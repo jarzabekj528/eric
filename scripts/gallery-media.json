@@ -1,0 +1,292 @@
+{
+  "reviewed_photos": 84,
+  "unique_photos": 82,
+  "videos_not_in_scope": 16,
+  "selection_notes": {
+    "Cole Street": "Hold for final photography: installation wiring, materials, and cleanup visible.",
+    "Unsorted": "Logo duplicates, owner selfie, and a collage repeat material already represented.",
+    "Other omitted photos": "Repeated angles and construction details; preserved in the original media folder."
+  },
+  "selected": [
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-113-krmogv.jpg",
+      "asset": "/images/shower-base-surround-installation.webp",
+      "project": "new-hampshire",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-193-ytf4ln.jpg",
+      "asset": "/images/new-hampshire-finished-room.webp",
+      "project": "new-hampshire",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-209-nda087.jpg",
+      "asset": "/images/comfort-height-toilet-grab-bar.webp",
+      "project": "new-hampshire",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-213-u9j32g.jpg",
+      "asset": "/images/bathroom-demolition-plank-sheathing.webp",
+      "project": "new-hampshire",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-232-3ve9cq.jpg",
+      "asset": "/images/new-hampshire-dark-wood-vanity.webp",
+      "project": "new-hampshire",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-232-svsn7n.jpg",
+      "asset": "/images/new-hampshire-room-during.webp",
+      "project": "new-hampshire",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-274-cnw9zo.jpg",
+      "asset": "/images/new-hampshire-vanity-floor-after.webp",
+      "project": "new-hampshire",
+      "use": "finished",
+      "homepage": false
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-305-bql648.jpg",
+      "asset": "/images/shower-waterproofing-wall-blocking.webp",
+      "project": "new-hampshire",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "New Hampshire, Ohio Before and After/down-net_http20260808-366-ikt0zw.jpg",
+      "asset": "/images/finished-shower-sliding-glass-doors.webp",
+      "project": "new-hampshire",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-117-cqz0uj.jpg",
+      "asset": "/images/payne-walk-in-shower-after.webp",
+      "project": "payne",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-124-miv44n.jpg",
+      "asset": "/images/payne-vanity-demolition.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-140-2e0ur9.jpg",
+      "asset": "/images/payne-shower-and-floor-after.webp",
+      "project": "payne",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-143-cbmtds.jpg",
+      "asset": "/images/payne-wall-framing-during.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-158-citnmk.jpg",
+      "asset": "/images/payne-tub-and-vanity-before.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-192-b3i3b.jpg",
+      "asset": "/images/payne-exposed-studs-during.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-192-cmb2wi.jpg",
+      "asset": "/images/payne-bathroom-before.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-214-mrgc8j.jpg",
+      "asset": "/images/payne-vanity-before.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-250-spkvl.jpg",
+      "asset": "/images/payne-vanity-front-after.webp",
+      "project": "payne",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-272-9y71pb.jpg",
+      "asset": "/images/payne-barn-door-after.webp",
+      "project": "payne",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-273-nedp6i.jpg",
+      "asset": "/images/payne-toilet-and-floor-after.webp",
+      "project": "payne",
+      "use": "finished",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-338-e7ms9g.jpg",
+      "asset": "/images/payne-entry-before.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-338-vuc3a.jpg",
+      "asset": "/images/payne-bathroom-demolition.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-339-z1au52.jpg",
+      "asset": "/images/payne-vanity-after.webp",
+      "project": "payne",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-457-xzotc6.jpg",
+      "asset": "/images/payne-shower-and-door-after.webp",
+      "project": "payne",
+      "use": "finished",
+      "homepage": false
+    },
+    {
+      "source": "Payne, Ohio Before and After /down-net_http20260808-461-dq4keh.jpg",
+      "asset": "/images/payne-toilet-and-tub-before.webp",
+      "project": "payne",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Rebecca St. Mary_s, Ohio Before and After/down-net_http20260808-152-53prw2.jpg",
+      "asset": "/images/st-marys-vanity-before.webp",
+      "project": "st-marys",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Rebecca St. Mary_s, Ohio Before and After/down-net_http20260808-180-kdwbsm.jpg",
+      "asset": "/images/st-marys-finished-bathroom.webp",
+      "project": "st-marys",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Rebecca St. Mary_s, Ohio Before and After/down-net_http20260808-258-ggxykn.jpg",
+      "asset": "/images/st-marys-vanity-detail.webp",
+      "project": "st-marys",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Rebecca St. Mary_s, Ohio Before and After/down-net_http20260808-273-a23hlf.jpg",
+      "asset": "/images/st-marys-original-tub.webp",
+      "project": "st-marys",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Rebecca St. Mary_s, Ohio Before and After/down-net_http20260808-294-893ku9.jpg",
+      "asset": "/images/st-marys-glass-shower.webp",
+      "project": "st-marys",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_4514.jpeg",
+      "asset": "/images/villa-nova-demolition.webp",
+      "project": "villa-nova",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_4631.jpeg",
+      "asset": "/images/villa-nova-built-in-shelves.webp",
+      "project": "villa-nova",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_4635.jpeg",
+      "asset": "/images/hero-bathroom.webp",
+      "project": "villa-nova",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_4640.jpeg",
+      "asset": "/images/accessible-shower-built-in-seat.webp",
+      "project": "villa-nova",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_4643.jpeg",
+      "asset": "/images/white-vanity-rustic-accent-wall.webp",
+      "project": "villa-nova",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_4660.JPG",
+      "asset": "/images/villa-nova-vanity-before.webp",
+      "project": "villa-nova",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_4661.JPG",
+      "asset": "/images/villa-nova-bathroom-before.webp",
+      "project": "villa-nova",
+      "use": "before-or-progress",
+      "homepage": false
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_5517.JPEG",
+      "asset": "/images/villa-nova-door-vanity-after.webp",
+      "project": "villa-nova",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_5519.JPEG",
+      "asset": "/images/villa-nova-barn-door.webp",
+      "project": "villa-nova",
+      "use": "finished",
+      "homepage": true
+    },
+    {
+      "source": "Villa Nova Bathroom Before and After /IMG_5520.JPEG",
+      "asset": "/images/villa-nova-entrance-after.webp",
+      "project": "villa-nova",
+      "use": "finished",
+      "homepage": false
+    }
+  ]
+}

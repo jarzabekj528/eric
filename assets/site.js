@@ -209,3 +209,109 @@
       });
     });
   })();
+/* Finished-work filters and a keyboard/touch photo viewer. Links work without JS. */
+(function () {
+  var gallery = document.querySelector('.work-gallery');
+  var filter = 'all';
+  var expanded = false;
+  var cards = gallery ? Array.from(gallery.querySelectorAll('.work-card')) : [];
+  var filters = gallery ? Array.from(gallery.querySelectorAll('[data-filter]')) : [];
+  var more = gallery && gallery.querySelector('.work-more');
+  var moreButton = more && more.querySelector('button');
+  var status = gallery && gallery.querySelector('.work-status');
+
+  function matches(card) {
+    return filter === 'all' || card.dataset.category.split(' ').includes(filter);
+  }
+  function renderGallery() {
+    var matching = cards.filter(matches);
+    var limit = filter === 'all' && !expanded ? 6 : matching.length;
+    cards.forEach(function (card) { card.hidden = !matching.includes(card) || matching.indexOf(card) >= limit; });
+    filters.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.filter === filter)); });
+    status.textContent = 'Showing ' + Math.min(limit, matching.length) + ' of ' + matching.length + ' photos';
+    more.hidden = filter !== 'all' || expanded;
+    moreButton.setAttribute('aria-expanded', String(expanded));
+  }
+  if (gallery) {
+    gallery.querySelector('.work-toolbar').hidden = false;
+    filters.forEach(function (button) {
+      button.addEventListener('click', function () { filter = button.dataset.filter; renderGallery(); });
+    });
+    moreButton.addEventListener('click', function () {
+      expanded = true;
+      renderGallery();
+      cards[6].querySelector('[data-photo]').focus({ preventScroll: true });
+    });
+    renderGallery();
+  }
+
+  var viewer = document.querySelector('.photo-viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') return;
+  var viewerImage = viewer.querySelector('.photo-viewer__image');
+  var title = viewer.querySelector('#photo-title');
+  var project = viewer.querySelector('.photo-viewer__project');
+  var projectLink = viewer.querySelector('.photo-viewer__project-link');
+  var position = viewer.querySelector('#photo-position');
+  var activePhotos = [];
+  var current = 0;
+  var opener;
+
+  function showPhoto(index) {
+    current = (index + activePhotos.length) % activePhotos.length;
+    var link = activePhotos[current];
+    var image = link.querySelector('img');
+    viewerImage.src = link.href;
+    viewerImage.alt = image.alt;
+    title.textContent = link.dataset.title;
+    project.textContent = link.dataset.project;
+    projectLink.href = link.dataset.projectUrl;
+    projectLink.hidden = location.pathname === link.dataset.projectUrl;
+    position.textContent = (current + 1) + ' / ' + activePhotos.length;
+  }
+  document.querySelectorAll('[data-photo]').forEach(function (link) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      var group = link.closest('[data-photo-group]');
+      activePhotos = Array.from(group.querySelectorAll('[data-photo]')).filter(function (photo) {
+        return group.dataset.photoGroup !== 'finished' || matches(photo.closest('.work-card'));
+      });
+      showPhoto(activePhotos.indexOf(link));
+      viewer.showModal();
+      document.body.classList.add('photo-viewer-open');
+    });
+  });
+  viewer.querySelector('.photo-viewer__close').addEventListener('click', function () { viewer.close(); });
+  viewer.querySelector('[data-photo-prev]').addEventListener('click', function () { showPhoto(current - 1); });
+  viewer.querySelector('[data-photo-next]').addEventListener('click', function () { showPhoto(current + 1); });
+  viewer.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  viewer.addEventListener('click', function (event) {
+    if (event.target !== viewer) return;
+    var rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
+  viewer.addEventListener('close', function () {
+    document.body.classList.remove('photo-viewer-open');
+    viewerImage.removeAttribute('src');
+    if (opener) opener.focus({ preventScroll: true });
+  });
+  var touchStart;
+  viewerImage.addEventListener('touchstart', function (event) {
+    touchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+  }, { passive: true });
+  viewerImage.addEventListener('touchend', function (event) {
+    if (!touchStart || !event.changedTouches.length) return;
+    var dx = event.changedTouches[0].clientX - touchStart.x;
+    var dy = event.changedTouches[0].clientY - touchStart.y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) showPhoto(current + (dx < 0 ? 1 : -1));
+    touchStart = null;
+  }, { passive: true });
+  viewerImage.addEventListener('touchcancel', function () { touchStart = null; }, { passive: true });
+})();

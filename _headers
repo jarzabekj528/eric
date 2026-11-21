@@ -14,8 +14,8 @@
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/assets/site.4c46800c3f61.css
+/assets/site.61ee8eaeade7.css
   Cache-Control: public, max-age=31536000, immutable
 
-/assets/site.778c723d0ec4.js
+/assets/site.9cb69d95fd2b.js
   Cache-Control: public, max-age=31536000, immutable
