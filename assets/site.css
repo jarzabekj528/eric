@@ -1187,3 +1187,212 @@ body.photo-viewer-open { overflow:hidden; }
   .nav .nav__right .btn--brass { padding:10px 8px; font-size:13px; }
   .rev-cta .btn { padding-left:12px; padding-right:12px; }
 }
+
+/* Homeowner reviews on the homepage */
+.hero__sub:has(+ .hero-review-link) { margin-bottom: 8px; }
+.hero-review-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  min-height: 44px;
+  gap: 3px 12px;
+  margin-bottom: 17px;
+  padding: 7px 0;
+  color: var(--white);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.hero-review-link > :last-child { text-decoration: underline; text-underline-offset: .24em; }
+.hero-review-link .home-review-stars { color: #e8bd83; }
+.hero-review-link:focus-visible { outline: 2px solid #e8bd83; outline-offset: 4px; }
+
+.home-reviews {
+  --review-border: #dcd6cb;
+  --review-accent: #855d2d;
+  padding: clamp(40px, 6vw, 76px) 0;
+  background: #f4f1eb;
+  scroll-margin-top: 74px;
+}
+
+.home-reviews__head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(21px, 4vw, 38px);
+}
+.home-reviews__head .eyebrow { margin-bottom: 8px; }
+.home-reviews__head h2 { font-size: clamp(31px, 5.2vw, 53px); }
+.home-reviews__rating {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 13px;
+  padding: 9px 14px;
+  border: 1px solid var(--review-border);
+  border-left: 3px solid var(--brass);
+  background: var(--white);
+  min-height: 54px;
+}
+.home-reviews__rating > strong { font-size: 1.9rem; line-height: 1; letter-spacing: -.06em; }
+.home-reviews__rating > span { display: grid; gap: 3px; align-content: center; }
+.home-reviews__rating-link { font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }
+
+.home-review-stars {
+  display: inline-block;
+  color: var(--review-accent, #855d2d);
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.home-reviews__grid { display: grid; gap: 14px; }
+.home-review {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--review-border);
+  background: var(--white);
+}
+
+.home-review__photo {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.65;
+  background: #ddd6ca;
+}
+.home-review__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+@media (hover:hover) {
+  .home-review__photo:hover img { transform: scale(1.035); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-review__photo img { transition: none; }
+}
+.home-review__photo-label {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  display: grid;
+  align-items: center;
+  min-height: 34px;
+  padding: 3px 9px;
+  color: var(--white);
+  background: #111e;
+  border: 1px solid #ffffff66;
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.home-review__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 17px 17px 4px;
+}
+.home-review__location {
+  margin-bottom: 8px;
+  color: #655137;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.home-review__quote, .home-review__price {
+  margin: 9px 0 16px;
+  color: #24221e;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.home-review--featured .home-review__quote {
+  max-width: 28ch;
+  font-size: clamp(22px, 3vw, 36px);
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -.035em;
+}
+.home-review__price strong {
+  display: block;
+  color: #61574a;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.home-review__author {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+}
+.home-review__author img { flex: none; border-radius: 50%; background: #f0ece4; }
+.home-review__identity h3 { font-size: .95rem; font-weight: 700; }
+.home-review__identity time { color: #5b5750; font-size: .8125rem; }
+.home-review__source, .home-reviews__footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #745026;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.home-review__source:hover, .home-reviews__footer a:hover { color: #3b2c1b; }
+
+.home-reviews__facebook {
+  margin-top: 21px;
+  border-top: 1px solid var(--review-border);
+  border-bottom: 1px solid var(--review-border);
+}
+.home-reviews__facebook summary {
+  display: list-item;
+  min-height: 48px;
+  padding: 12px 0;
+  color: #403c35;
+  cursor: pointer;
+  font-size: .9375rem;
+  font-weight: 650;
+}
+.home-reviews__facebook-quotes { display: grid; gap: 16px; padding-bottom: 16px; }
+.home-reviews__facebook-quotes figure {
+  padding: 16px;
+  border: 1px solid var(--review-border);
+  background: var(--white);
+}
+.home-reviews__facebook-quotes blockquote { color: #504d47; }
+.home-reviews__facebook-quotes figcaption { margin-top: 8px; font-weight: 700; }
+.home-reviews__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 7px;
+}
+.home-reviews__footer p { color: #504d47; font-size: .9375rem; }
+
+@media (max-width:480px) {
+  .hero-review-link { margin-bottom: 12px; }
+  .home-reviews > .wrap { padding-inline: 18px; }
+  .home-reviews__rating { width: 100%; }
+}
+
+@media (min-width:820px) {
+  .home-reviews__head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 25px; }
+  .home-reviews__rating { padding: 14px 18px; margin-bottom: 2px; }
+  .home-reviews__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+  .home-review--featured {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    grid-column: 1 / -1;
+  }
+  .home-review--featured .home-review__photo { min-height: 315px; height: 100%; aspect-ratio: auto; }
+  .home-review--featured .home-review__body { padding: clamp(24px, 4.2vw, 52px); }
+  .home-review--featured .home-review__quote { margin: 16px 0 20px; }
+  .home-review--featured .home-review__source { margin-top: 3px; }
+  .home-reviews__facebook-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

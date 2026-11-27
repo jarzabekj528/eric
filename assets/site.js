@@ -260,12 +260,21 @@
     current = (index + activePhotos.length) % activePhotos.length;
     var link = activePhotos[current];
     var image = link.querySelector('img');
+    var reviewUrl = link.closest('[data-photo-group]').dataset.reviewUrl;
     viewerImage.src = link.href;
-    viewerImage.alt = image.alt;
+    viewerImage.alt = link.dataset.alt || (image ? image.alt : '');
     title.textContent = link.dataset.title;
     project.textContent = link.dataset.project;
-    projectLink.href = link.dataset.projectUrl;
-    projectLink.hidden = location.pathname === link.dataset.projectUrl;
+    projectLink.href = reviewUrl || link.dataset.projectUrl;
+    projectLink.textContent = reviewUrl ? 'Read this review on Google' : 'View this project';
+    if (reviewUrl) {
+      projectLink.target = '_blank';
+      projectLink.rel = 'noopener noreferrer';
+    } else {
+      projectLink.removeAttribute('target');
+      projectLink.removeAttribute('rel');
+    }
+    projectLink.hidden = !reviewUrl && location.pathname === link.dataset.projectUrl;
     position.textContent = (current + 1) + ' / ' + activePhotos.length;
   }
   document.querySelectorAll('[data-photo]').forEach(function (link) {
