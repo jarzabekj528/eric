@@ -14,6 +14,8 @@ This site keeps the existing static HTML + Cloudflare Pages Functions architectu
 
 Set the build command to `npm run build` and the output directory to `dist`. Keep `functions/api/lead.js` in the project root so Pages discovers it. Preserve the existing GoHighLevel environment bindings; see the comments in that function for variable names. Never include `.dev.vars` in uploaded assets.
 
+Before deploying the estimate form, configure a managed Cloudflare Turnstile widget for `www.saywhencontracting.com` and `saywhencontracting.com`. On the main website’s Pages project, add its public sitekey as `ESTIMATE_TURNSTILE_SITE_KEY` and its secret as an encrypted `ESTIMATE_TURNSTILE_SECRET` binding. The same-origin `/api/lead` route supplies the public sitekey to both forms and requires a valid `estimate_request` token for the submitting hostname before writing to GoHighLevel.
+
 Retain the existing apex-to-www redirect. Cloudflare Pages already normalizes `index.html` and extensionless HTML URLs. Do not add blanket slash redirects that conflict with that behavior. The thank-you canonical follows the verified `/thank-you` route and remains noindex.
 
 After deployment, verify successful lead submission and booking, HTTP status codes, the sitemap, structured data in Google's Rich Results Test, and rendered URLs in Search Console. Initial local form checks use mocked API responses and do not contact real customers or create CRM leads.

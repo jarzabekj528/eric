@@ -30,7 +30,70 @@
     var stepNum = document.getElementById('quiz-step-num');
     var dots = form.querySelectorAll('.quiz__dot');
     var projectInput = document.getElementById('quiz-project-type');
+    var widgetContainer = document.getElementById('estimate-turnstile');
+    var turnstileReady;
     var current = 1;
+
+    function loadTurnstile() {
+      if (!turnstileReady) {
+        turnstileReady = fetch(form.action)
+          .then(function (response) {
+            if (!response.ok) throw new Error('Verification unavailable');
+            return response.json();
+          })
+          .then(function (config) {
+            if (!config.siteKey) throw new Error('Verification unavailable');
+            if (window.turnstile) return config.siteKey;
+            return new Promise(function (resolve, reject) {
+              var script = document.createElement('script');
+              var timeout = window.setTimeout(fail, 15000);
+              function fail() {
+                window.clearTimeout(timeout);
+                script.remove();
+                reject(new Error('Verification unavailable'));
+              }
+              script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+              script.onload = function () {
+                if (!window.turnstile) return fail();
+                window.clearTimeout(timeout);
+                resolve(config.siteKey);
+              };
+              script.onerror = fail;
+              document.head.appendChild(script);
+            });
+          })
+          .catch(function (error) {
+            turnstileReady = undefined;
+            throw error;
+          });
+      }
+      return turnstileReady;
+    }
+
+    async function verifyVisitor() {
+      var siteKey = await loadTurnstile();
+      var widget;
+      var timeout;
+      try {
+        return await new Promise(function (resolve, reject) {
+          function fail() { reject(new Error('Verification failed')); }
+          timeout = window.setTimeout(fail, 120000);
+          widget = window.turnstile.render(widgetContainer, {
+            sitekey: siteKey,
+            action: 'estimate_request',
+            appearance: 'interaction-only',
+            size: 'flexible',
+            'response-field': false,
+            callback: resolve,
+            'error-callback': fail,
+            'timeout-callback': fail,
+          });
+        });
+      } finally {
+        window.clearTimeout(timeout);
+        if (widget !== undefined) window.turnstile.remove(widget);
+      }
+    }
 
     function showStep(n) {
       current = n;
@@ -45,6 +108,7 @@
         dot.classList.toggle('is-current', i === n - 1);
       });
       if (backBtn) backBtn.hidden = n === 1;
+      if (n === 3) loadTurnstile().catch(function () {});
       if (n > 1) {
         var active = form.querySelector('.quiz-step[data-step="' + n + '"]');
         var focusEl = active && active.querySelector('input, button.quiz__next, .form__submit');
@@ -157,7 +221,7 @@
     }
 
     form.noValidate = true;
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (current < 3) {
         var activeStep = form.querySelector('.quiz-step[data-step="' + current + '"]');
@@ -177,20 +241,22 @@
         return;
       }
       var btn = form.querySelector('.form__submit');
+      if (btn.disabled || form.classList.contains('is-sent')) return;
       var original = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Sending…';
+      btn.textContent = 'Verifying…';
       form.classList.remove('has-error');
-      fetch(form.getAttribute('action'), {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
-      })
-      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok && data.ok, data: data }; }); })
-      .then(function (result) {
-        btn.disabled = false;
-        btn.textContent = original;
-        if (result.ok) {
+      var body = new FormData(form);
+      try {
+        body.set('cf-turnstile-response', await verifyVisitor());
+        btn.textContent = 'Sending…';
+        var response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: body,
+        });
+        var result = await response.json();
+        if (response.ok && result.ok) {
           form.classList.add('is-sent');
           revealCalendar();
           // Send the lead straight to the booking step, not the thank-you message.
@@ -201,12 +267,12 @@
         } else {
           form.classList.add('has-error');
         }
-      })
-      .catch(function () {
+      } catch (error) {
+        form.classList.add('has-error');
+      } finally {
         btn.disabled = false;
         btn.textContent = original;
-        form.classList.add('has-error');
-      });
+      }
     });
   })();
 /* Finished-work filters and a keyboard/touch photo viewer. Links work without JS. */
